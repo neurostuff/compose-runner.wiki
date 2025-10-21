@@ -3,14 +3,12 @@
 ## 1) Invoke a job
 
 **Endpoint:**
-`https://mg2u6jhimgqnlxaaj6ssgnec6q0pfxrf.lambda-url.us-east-1.on.aws/`
+`https://rruanembp2jcccmeeamv6xgl4q0kuqsp.lambda-url.us-east-1.on.aws/`
 
 **Example:**
 
 ```bash
-curl -X POST "https://mg2u6jhimgqnlxaaj6ssgnec6q0pfxrf.lambda-url.us-east-1.on.aws/" \
-  -H "Content-Type: application/json" \
-  -d '{
+curl -X POST "https://rruanembp2jcccmeeamv6xgl4q0kuqsp.lambda-url.us-east-1.on.aws/"   -H "Content-Type: application/json"   -d '{
     "meta_analysis_id": "pFGy6g3LRo9x",
     "environment": "production"
   }'
@@ -19,18 +17,30 @@ curl -X POST "https://mg2u6jhimgqnlxaaj6ssgnec6q0pfxrf.lambda-url.us-east-1.on.a
 **Sample response:**
 
 ```json
-{
-  "job_id": "3e0405ce-ee95-4898-99af-eaa89136cbe2",
-  "status": "SUCCEEDED",
-  "result_url": "https://compose.neurosynth.org/meta-analyses/pFGy6g3LRo9x",
-  "artifacts_bucket": "composerunnerstack-composerunnerresults0fe459c9-wyzha3pbrx0p",
-  "artifacts_prefix": "compose-runner/results"
-}
+{"job_id": "arn:aws:states:us-east-1:631329474511:execution:ComposeRunnerStateMachineB175FBC0-hid7JXdBC4bp:2d667e38-5d50-4828-ace9-c6c7064a7f47", "artifact_prefix": "2d667e38-5d50-4828-ace9-c6c7064a7f47", "status": "SUBMITTED", "status_url": "/jobs/arn:aws:states:us-east-1:631329474511:execution:ComposeRunnerStateMachineB175FBC0-hid7JXdBC4bp:2d667e38-5d50-4828-ace9-c6c7064a7f47"}
 ```
 
 ---
 
-## 2) Fetch logs for a job
+## 2) Status of the job
+
+**Endpoint:**
+`https://asoqdxtcjngou6odcnvoaqtf7e0rldhf.lambda-url.us-east-1.on.aws/`
+
+**Example:**
+
+```bash
+curl -X POST "https://asoqdxtcjngou6odcnvoaqtf7e0rldhf.lambda-url.us-east-1.on.aws/"   -H "Content-Type: application/json"   -d '{
+        "job_id": "arn:aws:states:us-east-1:631329474511:execution:ComposeRunnerStateMachineB175FBC0-hid7JXdBC4bp:2d667e38-5d50-4828-ace9-c6c7064a7f47"
+      }'
+```
+
+**Sample Response:**
+```json
+{"job_id": "arn:aws:states:us-east-1:631329474511:execution:ComposeRunnerStateMachineB175FBC0-hid7JXdBC4bp:2d667e38-5d50-4828-ace9-c6c7064a7f47", "status": "RUNNING", "start_time": "2025-10-21T01:32:05.920000+00:00", "output": {}, "artifact_prefix": "2d667e38-5d50-4828-ace9-c6c7064a7f47"}
+```
+
+## 3) Fetch logs for a job
 
 **Endpoint:**
 `https://oniyt5po2iorelr326zszptwcy0xbjzz.lambda-url.us-east-1.on.aws/`
@@ -38,41 +48,20 @@ curl -X POST "https://mg2u6jhimgqnlxaaj6ssgnec6q0pfxrf.lambda-url.us-east-1.on.a
 **Example:**
 
 ```bash
-curl -X POST "https://oniyt5po2iorelr326zszptwcy0xbjzz.lambda-url.us-east-1.on.aws/" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "job_id": "3e0405ce-ee95-4898-99af-eaa89136cbe2"
-  }'
+curl -X POST "https://oniyt5po2iorelr326zszptwcy0xbjzz.lambda-url.us-east-1.on.aws/"   -H "Content-Type: application/json"   -d '{"artifact_prefix":"2d667e38-5d50-4828-ace9-c6c7064a7f47"}'
 ```
 
 **Sample response (truncated):**
 
 ```json
-{
-  "job_id": "3e0405ce-ee95-4898-99af-eaa89136cbe2",
-  "events": [
-    {
-      "timestamp": 1760662984452,
-      "message": "START RequestId: 3e0405ce-ee95-4898-99af-eaa89136cbe2 Version: $LATEST\n"
-    },
-    {
-      "timestamp": 1760662984463,
-      "message": "[INFO]\t2025-10-17T01:03:04.463Z\t3e0405ce-ee95-4898-99af-eaa89136cbe2\t{\"job_id\": \"3e0405ce-ee95-4898-99af-eaa89136cbe2\", \"message\": \"workflow.start\", \"meta_analysis_id\": \"pFGy6g3LRo9x\", \"environment\": \"production\", \"no_upload\": false}\n"
-    },
-    {
-      "timestamp": 1760663001299,
-      "message": "[INFO]\t2025-10-17T01:03:21.299Z\t3e0405ce-ee95-4898-99af-eaa89136cbe2\t{\"job_id\": \"3e0405ce-ee95-4898-99af-eaa89136cbe2\", \"message\": \"workflow.completed\", \"result_url\": \"https://compose.neurosynth.org/meta-analyses/pFGy6g3LRo9x\"}\n"
-    }
-  ],
-  "next_token": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoA..."
-}
+{"artifact_prefix": "2d667e38-5d50-4828-ace9-c6c7064a7f47", "events": [{"timestamp": 1761010403921, "message": "INFO:compose_runner.ecs_task:{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"workflow.start\", \"meta_analysis_id\": \"pFGy6g3LRo9x\", \"environment\": \"production\", \"no_upload\": false}"}, {"timestamp": 1761010403921, "message": "{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"workflow.start\", \"meta_analysis_id\": \"pFGy6g3LRo9x\", \"environment\": \"production\", \"no_upload\": false}"}, {"timestamp": 1761010412822, "message": "INFO:nimare.workflows.base:Saving meta-analytic maps, tables and boilerplate to /tmp/2d667e38-5d50-4828-ace9-c6c7064a7f47..."}, {"timestamp": 1761010414670, "message": "INFO:compose_runner.ecs_task:{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"workflow.completed\", \"result_url\": \"https://compose.neurosynth.org/meta-analyses/pFGy6g3LRo9x\"}"}, {"timestamp": 1761010414670, "message": "{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"workflow.completed\", \"result_url\": \"https://compose.neurosynth.org/meta-analyses/pFGy6g3LRo9x\"}"}, {"timestamp": 1761010415475, "message": "INFO:compose_runner.ecs_task:{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"artifacts.uploaded\", \"bucket\": \"composerunnerstack-composerunnerresults0fe459c9-wyzha3pbrx0p\", \"prefix\": \"compose-runner/results\"}"}, {"timestamp": 1761010415475, "message": "{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"artifacts.uploaded\", \"bucket\": \"composerunnerstack-composerunnerresults0fe459c9-wyzha3pbrx0p\", \"prefix\": \"compose-runner/results\"}"}, {"timestamp": 1761010415502, "message": "{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"metadata.written\", \"bucket\": \"composerunnerstack-composerunnerresults0fe459c9-wyzha3pbrx0p\", \"prefix\": \"compose-runner/results\"}"}, {"timestamp": 1761010415502, "message": "INFO:compose_runner.ecs_task:{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"metadata.written\", \"bucket\": \"composerunnerstack-composerunnerresults0fe459c9-wyzha3pbrx0p\", \"prefix\": \"compose-runner/results\"}"}, {"timestamp": 1761010415502, "message": "INFO:compose_runner.ecs_task:{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"workflow.success\", \"result_url\": \"https://compose.neurosynth.org/meta-analyses/pFGy6g3LRo9x\"}"}, {"timestamp": 1761010415502, "message": "{\"artifact_prefix\": \"2d667e38-5d50-4828-ace9-c6c7064a7f47\", \"message\": \"workflow.success\", \"result_url\": \"https://compose.neurosynth.org/meta-analyses/pFGy6g3LRo9x\"}"}], "next_token": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCrg43zkk9F9w3uTlqUUpUvsobxltE-I3rbnrO01ZBXjvdnWOhiYu0AF2aJZbCV9hMKl-wju3Ol2yeOpt1bHe6a6gKZzwqqCvLleLF1fLgzJFkGsMCcIspG_yHbZPl6RdabUuQ53haF3Za0P68kymwPXLBTWqd5ZAyKERRx6Qq96S4CtEmS9tjmmmNkiTklJ09M-CrQQNRxFWcGqPCfA_yDc9XwHTe6QDEvWLYF6qWq03m3h-2o8Us5sRcKV5HdSW8M"}
 ```
 
 > Use `next_token` for pagination to fetch additional log events.
 
 ---
 
-## 3) List/download job artifacts
+## 4) List/download job artifacts
 
 **Endpoint:**
 `https://23llzhs3nz6o4e47ycofhluqqa0zjyko.lambda-url.us-east-1.on.aws/`
@@ -80,12 +69,7 @@ curl -X POST "https://oniyt5po2iorelr326zszptwcy0xbjzz.lambda-url.us-east-1.on.a
 **Example:**
 
 ```bash
-curl -X POST "https://23llzhs3nz6o4e47ycofhluqqa0zjyko.lambda-url.us-east-1.on.aws/" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "job_id": "421c01e3-074a-4670-ac1d-3b67a28645e6",
-    "expires_in": 900
-  }'
+curl -X POST "https://23llzhs3nz6o4e47ycofhluqqa0zjyko.lambda-url.us-east-1.on.aws/"   -H "Content-Type: application/json"   -d '{"artifact_prefix":"2d667e38-5d50-4828-ace9-c6c7064a7f47"}'
 ```
 
 **Sample response (abbrev.):**
@@ -121,9 +105,9 @@ curl -X POST "https://23llzhs3nz6o4e47ycofhluqqa0zjyko.lambda-url.us-east-1.on.a
 
 * **`meta_analysis_id`**: ID of the meta-analysis to run.
 * **`environment`**: Deployment target (e.g., `production`).
-* **`job_id`**: Returned by the invoke API; use it to query logs and results.
+* **`artifact_prefix`**: Returned by the invoke API; use it to query logs and results.
 * **`result_url`**: Human-readable results page.
 * **`artifacts_*`**: S3 bucket/prefix where outputs are stored.
 * **`expires_in`**: Seconds for pre-signed artifact URLs to remain valid.
 
-> Tip: Save the `job_id` from step 1; you’ll need it for logs (step 2) and artifacts (step 3).
+> Tip: Save the `job_id` and `artifact_prefix` from step 1; you’ll need it for logs (step 2) and artifacts (step 3).
